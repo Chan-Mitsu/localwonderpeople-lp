@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #070B14;
+  --color-navy-deep: #0B1220;
+  --color-navy-surface: #111A2E;
+  --color-navy-border: #222F4A;
+  --color-gold: #C9A45C;
+  --color-gold-light: #E2C07A;
+  --color-gold-dark: #7C5C1E;
+  --color-crimson: #9E1F28;
+  --color-crimson-bright: #B82934;
+  --color-ivory: #F4EFE6;
+  --color-ivory-text: #F4F0E8;
+  --color-slate-muted: #9BA5B4;
+  --color-slate-soft: #C6CDD8;
+
+  --font-serif-jp: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-serif-en: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+  --font-sans-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans-jp);
+    background-color: #070B14;
+    color: #F4F0E8;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: "palt" 1;
+  }
+
+  img {
+    image-orientation: from-image;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+/* Balanced headlines and refined typography helpers */
+.font-display-jp {
+  font-family: var(--font-serif-jp);
+  text-wrap: balance;
+}
+
+.font-display-en {
+  font-family: var(--font-serif-en);
+}
+
+/* Restrained audio equalizer bars shown only while HTML5 audio is genuinely playing */
+@keyframes bar-wave {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.eq-bar-playing {
+  animation: bar-wave 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+/* Subtle native audio control harmonization inside dark navy cards */
+audio.radio-audio-control {
+  width: 100%;
+  height: 44px;
+  border-radius: 6px;
+  color-scheme: dark;
+}
+
+audio.radio-audio-control:focus-visible {
+  outline: 2px solid #E2C07A;
+  outline-offset: 3px;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .eq-bar-playing {
+    animation: none;
+    transform: scaleY(0.65);
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

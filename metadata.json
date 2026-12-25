@@ -1,0 +1,6 @@
+{
+  "name": "ローカル・ワンダー・ピープル｜日台交流フェスタ振り返りアーカイブ",
+  "description": "ゆめのたね放送局『ローカル・ワンダー・ピープル』北澤光弘ゲスト出演記念LP。2026年10月11日開催「日台交流フェスタ」の振り返り音声アーカイブVol.1・Vol.2を公開。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
