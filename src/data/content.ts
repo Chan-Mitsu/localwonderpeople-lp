@@ -78,10 +78,17 @@ export const EVENT_HIGHLIGHTS: EventHighlight[] = [
   },
 ];
 
+export interface CastSocialLink {
+  id: 'instagram' | 'threads' | 'x';
+  label: string;
+  url: string;
+}
+
 export interface CastMember {
   role: string;
   name: string;
   description: string;
+  socialLinks?: CastSocialLink[];
 }
 
 export const CAST_MEMBERS: CastMember[] = [
@@ -90,6 +97,23 @@ export const CAST_MEMBERS: CastMember[] = [
     name: '北澤 光弘',
     description:
       '番組『ローカル・ワンダー・ピープル』のゲストとして出演。日台交流フェスタの振り返りを通じて、チーム高橋諒の企画・演出の舞台裏や人と人とのつながりについて語りました。',
+    socialLinks: [
+      {
+        id: 'instagram',
+        label: 'Instagram',
+        url: 'https://www.instagram.com/i_am_chan_mitsu/',
+      },
+      {
+        id: 'threads',
+        label: 'Threads',
+        url: 'https://www.threads.com/@i_am_chan_mitsu',
+      },
+      {
+        id: 'x',
+        label: 'X',
+        url: 'https://x.com/chan_mitsu_ch',
+      },
+    ],
   },
   {
     role: 'PERSONALITY',
