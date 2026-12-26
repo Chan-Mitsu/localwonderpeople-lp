@@ -1,0 +1,22 @@
+name: Deploy to Firebase Hosting on merge
+'on':
+  push:
+    branches:
+      - main
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install && npm run build
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/298382878826/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+          service_account: github-action-1511146812@localwonderpeople-lp.iam.gserviceaccount.com
+      - run: npx -y firebase-tools deploy --only hosting --project localwonderpeople-lp
