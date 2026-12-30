@@ -1,3 +1,5 @@
+import { VOL1_TRANSCRIPT, VOL2_TRANSCRIPT, type EpisodeTranscript } from './transcripts';
+
 export const MEDIA_ASSETS = {
   keyVisual: {
     src: '/assets/aistudio/________________78af1735.jpg',
@@ -26,6 +28,7 @@ export interface ArchiveEpisode {
   title: string;
   url: string;
   caption: string;
+  transcript?: EpisodeTranscript;
 }
 
 export const ARCHIVE_EPISODES: ArchiveEpisode[] = [
@@ -36,6 +39,7 @@ export const ARCHIVE_EPISODES: ArchiveEpisode[] = [
     title: '日台交流フェスタ振り返りトーク｜アーカイブ Vol.1',
     url: 'https://files.yumenotane.jp/podcast/12-1-2_localwonderpeople_20261123.mp3',
     caption: '再生ボタンを押して、当日のトークをお楽しみください。',
+    transcript: VOL1_TRANSCRIPT,
   },
   {
     id: 'vol2',
@@ -44,6 +48,7 @@ export const ARCHIVE_EPISODES: ArchiveEpisode[] = [
     title: '日台交流フェスタ振り返りトーク｜アーカイブ Vol.2',
     url: 'https://files.yumenotane.jp/podcast/12-3-4_localwonderpeople_20261123.mp3',
     caption: '再生ボタンを押して、当日のトークをお楽しみください。',
+    transcript: VOL2_TRANSCRIPT,
   },
 ];
 
