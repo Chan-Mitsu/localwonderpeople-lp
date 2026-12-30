@@ -102,3 +102,11 @@ audio.radio-audio-control:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Deter casual image saving (drag, selection, mobile long-press callout) */
+.protected-media {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}

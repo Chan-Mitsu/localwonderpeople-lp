@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type SyntheticEvent } from 'react';
 import { Radio } from 'lucide-react';
 
 interface ResilientImageProps {
@@ -12,6 +12,10 @@ interface ResilientImageProps {
   fetchPriority?: 'high' | 'low' | 'auto';
   fallbackTitle?: string;
 }
+
+const preventSaveAction = (event: SyntheticEvent) => {
+  event.preventDefault();
+};
 
 export function ResilientImage({
   src,
@@ -41,17 +45,32 @@ export function ResilientImage({
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      loading={loading}
-      decoding={decoding}
-      fetchPriority={fetchPriority}
-      referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
-      className={className}
-    />
+    <div
+      className="protected-media relative select-none"
+      onContextMenu={preventSaveAction}
+      onDragStart={preventSaveAction}
+    >
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+        decoding={decoding}
+        fetchPriority={fetchPriority}
+        referrerPolicy="no-referrer"
+        draggable={false}
+        onContextMenu={preventSaveAction}
+        onDragStart={preventSaveAction}
+        onError={() => setHasError(true)}
+        className={`protected-media pointer-events-none select-none ${className}`}
+      />
+      <div
+        aria-hidden="true"
+        className="protected-media absolute inset-0 z-10 select-none bg-transparent"
+        onContextMenu={preventSaveAction}
+        onDragStart={preventSaveAction}
+      />
+    </div>
   );
 }
